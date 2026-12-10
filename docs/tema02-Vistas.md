@@ -4,7 +4,7 @@
 |---|---|
 | **Fecha de inicio** | 23/11/2026 |
 | **Fecha de fin** | dd/mm/aaaa |
-| **Tiempo dedicado** |4  horas |
+| **Tiempo dedicado** |5 horas |
 | **Rama de Git** | `tema02` |
 
 ---
@@ -163,7 +163,7 @@ Esta es la base que otras páginas pueden llenar a traves de los components con 
 @endsection
 ```
 
-### 2.3 [Añadir imagenes y CSS]
+### 2.4 [Añadir imagenes y CSS]
 A continuación añadimos imagenes y aplicamos css, lo primero que hacemos es crear una carpeta dentro de src/public, esta carpeta se llamará "assets" y dentro de ella añadimos dos nuevas "images" y "css".
 
 Empecemos por añadir una imagen, lo primero que hacemos es añadir una dentro de esta carpeta, en mi caso "servicios.png". Lo siguiente será movernos hasta proyecto/resources/components/card.blade.php y añadimos lo siguiente: 
@@ -215,6 +215,139 @@ Y después será necesario añadirlo al layout para que este sepa que tiene que 
 ```php
  <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 ```
+### 2.3 [Inicio del ejercicio]
+Mi primer paso es crear un nuevo layout para enlazar con las páginas. 
+Para ello voy a proyecto/resources/views/layouts y en ese apartado creo"LayoutTema02.blade.php" 
+Antes de nada es importante que este nuevo layout quede enlazado a las páginas, para ello vamos a modificar un apartado dentro de ellas.
+ 
+Pasaremos de esto:
+```php
+@extends('landing.layouts.landing')
+```
+a 
+
+```php
+@extends('landing.layouts.LayoutTema02')
+```
+### 2.5 [Implementar navegación]
+Vamos a aprovechar el recurso creado durante la guía. Este recurso se encuentra en proyecto/resources/_partials y se llama "nav.blade.php. Para implementarlo será necesario añadir lo siguiente en nuestro nuevo Layout:
+
+```php
+@include('_partials.nav')
+```
+Lo mismo haremos con el footer, pero esta vez lo tendremos que crear en proyecto/resources/_partials creamos un nuevo archivo llamado "footer.blade.php" y añadimos lo siguiente:
+
+```php
+<p>footer &copy; 2026 ᓚᘏᗢ</p>
+```
+y en nuestro layout ponemos:
+
+```php
+@include('_partials.footer')
+```
+
+### 2.6 [adaptar las cards en service]
+
+Como ya teníamos las cards implementadas en service este proceso es sencillo. Lo primero será canviar la forma en la que las imágenes se añaden a cards, así podemos añadir las diferentes ciudades. 
+
+1. Nos dirimos a cards.blade.php y añadimos em props las imágenes, para que así reciba la información de cada llamada específica. 
+```php
+@props(['title','image'])
+```
+Dentro de este archivo aplicamos otro cambio, ahora la imagen aparece puesta de esta forma
+```php
+<img src="{{ asset('assets/images/servicios.png') }}" alt="Servicio" width="128px"
+```
+hay que cambiarlo para que quede de la siguiente forma: 
+```php
+ @isset($image)
+        <img src="{{ $image }}" alt="{{ $title }}" class="card-image">
+    @endisset
+```
+Ahora card está preparado para recibir una imágen, así que debemos asegurarnos de que nuestro service.blade.php la mande. Por cada card pondremos la siguiente información:
+```php
+<x-card title="Elche" image="{{ asset('assets/images/Elche.png')}}">
+```
+También añadiremos con usando ```<p></p> ```lo que se nos manda: días en la ciudad, precio y un botón que nos mande a una zona de interés.
+
+Para añadir el botón tenemos que dirigirnos a card.blade.php y añadir un botón desde esa zona: 
+lo añadimos también como prop:
+
+```php
+@props(['title','image','link'])
+```
+y añades también su recepción:
+
+```php
+@if($link)
+        <a href="{{ $link }}" class="card-button">
+            Ver ciudad
+        </a>
+ @endif
+```
+igual que antes con las imágenes ahora debemos asegurarnos de que service.blade.php mande un link que haga funcionar el botón, así que modificamos el ```<x-card>``` de la siguiente forma: 
+
+```php
+@section('content')
+    <x-card title="Elche" image="{{ asset('assets/images/Elche.png')}}" 
+    link="https://www.google.es/maps/place/Ayuntamiento+de+Elche/@38.265427,-0.7007696,17z/data=!3m2!4b1!5s0xd63b6f3a3bb261d:0x9bd5edda98423d39!4m6!3m5!1s0xd63b6fd84f111d1:0x666ebed4d1e4b4e7!8m2!3d38.265427!4d-0.6988955!16s%2Fg%2F11y2z2mh3?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D">
+        <p>20 días</p>
+        <p>3500€</p>
+    </x-card>
+```
+
+### 2.7 [Home]
+Para home la tarea es muy sencilla, lo primero que tenemos que hacer es cambiar el ```<h1>```por el nombre de la supuesta empresa. También debemos pensar en esa portada que debemos colocar.
+
+la añadimos con asset como antes hemos hecho en las cards:
+
+```php
+<x-portadaHome
+    image="{{ asset('assets/images/Portada.png') }}"
+    alt="portada"
+/>
+```
+
+Además podemos crear la imagen como component para que otras partes del código puedan tener la imágen centrada también. Creo el component "portadaHome.blade.php":
+
+```php
+
+@props(['image', 'alt' => 'Imagen principal'])
+
+<div class="portadaHome">
+    <img src="{{ $image }}" alt="{{ $alt }}">
+</div>
+
+```
+para que quede centrado tenemos que usar css, vamos a crear un nuevo estilo dentro de public/assets/css. En mi caso se llama "styleEjercicio.css".
+
+Como antes el layout tenia otro css debemos cambiarlo antes de empezar: 
+
+```php
+<link rel="stylesheet" href="{{ asset('assets/css/styleEjercicio.css') }}">
+```
+por mi parte el css no es mio sino que está generado por una IA porque no tengo mucho control sobre la materia.
+pero la parte crucial para que quede centrada se encuentra en esta zona: 
+
+```php
+.portadaHome {
+     display: flex;
+    justify-content: center;
+    margin: 30px auto;
+}
+
+.portadaHome img {
+    width: 300px !important;
+    height: 200px !important;
+    max-width: 90% !important;
+    object-fit: contain;
+    display: block;
+}
+```
+### 2.7 [Contact]
+
+Contact incluye un telefono, un mail y una dirección aparte de una imágen estática de un mapa. Para esta parte precisamente decido que se puede reutilizar el posicionameiento de la imagen de home y realizo el mismo proceso del códgio.
+
 
 ---
 
@@ -222,9 +355,8 @@ Y después será necesario añadirlo al layout para que este sepa que tiene que 
 
 | Comando | Para qué sirve |
 |---------|----------------|
-| `php artisan ...` | ... |
-| `composer ...` | ... |
-| `git ...` | ... |
+| ``php artisan view:clear` | Limpiar el caché|
+|
 
 ---
 
@@ -273,12 +405,21 @@ Después tuve que volver a guardar el archivo services.blade.php y el card.blade
 
 <!-- Captura(s) de la aplicación funcionando al terminar el tema. -->
 
-![Resultado final del tema](img/temaXX/99-resultado-final.png)
+Vista de localhost:8080/service después de seguir la guía.
+ 
+![Resultado final del tema](img/tema02/VistaGuiafin.png)
 
+Vistas finales del ejercicio 
+Home
+![Resultado final del tema](img/tema02/HomeFin.png)
+Contact
+![Resultado final del tema](img/tema02/ContactFin.png)
+Service
+![Resultado final del tema](img/tema02/ServiciosFin.png)
 ---
 
 ## 6. 💭 Conclusiones
 
-- **Qué he aprendido:** ...
-- **Qué me ha costado más:** ...
-- **Qué haría diferente / dudas pendientes:** ...
+- **Qué he aprendido:** Hemos aprendido a manejarnos con blade para resolver partes de la página, esto incluye el concepto de los components y partials. También a sido muy importatnes los asserts, layouts y el uso de css. 
+- **Qué me ha costado más:** Aparte de mi poco conocimiento en css lo que más problemas me ha dado ha sido no haber limpiado el caché en aquél error anotado. 
+- **Qué haría diferente / dudas pendientes:** Tendría que haberle dedicado mas tiempo desde el principio :c

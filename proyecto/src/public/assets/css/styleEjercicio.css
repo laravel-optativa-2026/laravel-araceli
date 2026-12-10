@@ -1,0 +1,127 @@
+/*
+Le pregunté a chatgpt por un css porque yo no recuerdo nada.
+He visto que aparece como parte de la rubrica el uso de css
+no veo justo que me lo califiques positivamente. 
+
+*/
+/* ESTILO GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff3d6;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+/* TITULO PRINCIPAL */
+h1 {
+    color: #c62828;
+    text-align: center;
+    font-size: 36px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px #ffd54f;
+}
+
+/* SUBTITULOS */
+h2 {
+    color: #b71c1c;
+}
+
+/* PARRAFOS */
+p {
+    color: #5d4037;
+    line-height: 1.5;
+}
+
+/* TARJETAS */
+.card {
+    background-color: #fffdf5;
+    border: 3px solid #d32f2f;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 10px;
+    display: inline-block;
+    width: 200px;
+    vertical-align: top;
+    text-align: center;
+    box-shadow: 4px 4px 0 #fbc02d;
+}
+
+/* IMAGENES DE LAS TARJETAS */
+.card-image {
+    display: block;
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+/* MENU DE NAVEGACION */
+nav {
+    background-color: #c62828;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: #ffeb99;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* PIE DE PAGINA */
+footer {
+    background-color: #b71c1c;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    border-radius: 10px;
+}
+
+.card-button {
+    display: inline-block;
+    background-color: #c62828;
+    color: #ffeb99;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.card-button:hover {
+    background-color: #f9a825;
+    color: #333;
+}
+
+.portadaHome {
+     display: flex;
+    justify-content: center;
+    margin: 30px auto;
+}
+
+.portadaHome img {
+    width: 300px !important;
+    height: 200px !important;
+    max-width: 90% !important;
+    object-fit: contain;
+    display: block;
+}

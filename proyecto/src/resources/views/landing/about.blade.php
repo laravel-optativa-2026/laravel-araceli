@@ -1,4 +1,4 @@
-@extends('landing.layouts.landing')
+@extends('landing.layouts.LayoutTema02')
 @section('title', 'Sobre nosotros')
 @section('header')
     <h1>Sobre nosotros</h1>
