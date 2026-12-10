@@ -4,7 +4,7 @@
 |---|---|
 | **Fecha de inicio** | 23/11/2026 |
 | **Fecha de fin** | dd/mm/aaaa |
-| **Tiempo dedicado** | 1 horas |
+| **Tiempo dedicado** |4  horas |
 | **Rama de Git** | `tema02` |
 
 ---
@@ -163,6 +163,58 @@ Esta es la base que otras páginas pueden llenar a traves de los components con 
 @endsection
 ```
 
+### 2.3 [Añadir imagenes y CSS]
+A continuación añadimos imagenes y aplicamos css, lo primero que hacemos es crear una carpeta dentro de src/public, esta carpeta se llamará "assets" y dentro de ella añadimos dos nuevas "images" y "css".
+
+Empecemos por añadir una imagen, lo primero que hacemos es añadir una dentro de esta carpeta, en mi caso "servicios.png". Lo siguiente será movernos hasta proyecto/resources/components/card.blade.php y añadimos lo siguiente: 
+
+
+```php
+ <img src="{{ asset('assets/images/servicios.png') }}" alt="Servicio" width="128px">
+``` 
+
+Esto añade la imagen a las cards. 
+
+Después, para continuar con el css lo que tenemos que hacer es crear una file dentro de css, esta se llamará "style.css" dentro de ella tiene que aparecer el siguiente código:
+
+```php
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+h1 {
+    color: rgb(16, 134, 110);
+}
+h2 {
+    color: #333;
+}
+p {
+    color: #666;
+}
+.card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin: 10px;
+    display: inline-block;
+    width: 200px;
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: bold;
+}
+```
+Y después será necesario añadirlo al layout para que este sepa que tiene que representarse siguiendo unas guías. Para hacerlo añadimos esto dentro del archivo landing.blade.php:
+
+```php
+ <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+```
 
 ---
 
@@ -198,7 +250,7 @@ por esto:
 ```
 sin embargo, después de haber arreglado esto la vista de services seguía sin ser lo esperado, el contenido de cada card no se llegaba a llenar.
 
-![problema service](img/tema01/ErrorVistaCard-02-2.png)
+![problema service](img/tema02/ErrorVistaCard-02-2.png)
 
 **Solución:**
 

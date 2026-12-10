@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>@yield('title')</title>
-</head>
+    
 <body>
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+</head>
     <header>
         @include('_partials.nav')
         @yield('header')
