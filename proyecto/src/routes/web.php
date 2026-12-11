@@ -20,3 +20,17 @@ Route::get('/crear-nota', function () {
     $note->done = false;
     $note->save();
     return 'Nota creada';*/
+
+    use App\Models\Employee;
+    Route::get('/crear-empleado', function () {
+        $employee = new Employee();
+        $employee->id = 67; 
+        $employee->emp_firstname = 'kiki';
+        $employee->emp_lastname = 'rockwell';
+        $employee->emp_birth_date = '2004-05-15';
+        $employee->emp_hire_date = '2026-12-11';
+        $employee->salary = 32000;
+        $employee->save();
+
+        return 'Empleado creado :D';
+    });

@@ -23,7 +23,7 @@
      - El comando o el código, en un bloque de código (nunca como captura).
      - Una captura solo si aporta algo visual (navegador, resultado, estructura...). -->
 
-### 2.1 [Crear la migración inicial de employees]
+### 3.1 [Crear la migración inicial de employees]
 
 Crear una migración nueva.
 1. Accede al entorno PHP del proyecto
@@ -33,7 +33,7 @@ Crear una migración nueva.
 2.Crea una nueva migración utilizando el comando de Artisan para generar la estructura base. Llama a la migración 
 Fragmento de código relevante.
 ```bash
- artisan make:migration create_employees_table
+ php artisan make:migration create_employees_table
 ```
 3.Abre el archivo de migración generado y define los campos
 Para ello dentro de up añadimos lo siguiente:
@@ -62,11 +62,99 @@ class Producto extends Model
     protected $fillable = ['nombre', 'precio'];
 }
 ```
+5.Comprobar que haya resultado correctamente
 
-![Descripción de la captura](img/temaXX/01-descripcion.png)
+![Captura DBeaver ](img/tema03/ComprobacionPrimerApartado.png)
 
-### 2.2 [Nombre del paso]
+### 3.2 [Crear una segunda migración para añadir un nuevo campo]
+1. Crear una nueva migración que añada el campo que falta. 
+```bash
+php artisan make:migration add_salary_to_employees_table
+```
+2. Edita el archivo de migración para añadir el campo salary después de la fecha de contratación:
+Dentro de la nueva migración tenemos que modifica lígeramente dos partes. 
+Up:
+```php
+public function up(): void
+    {
+        Schema::table('employees', function (Blueprint $table) {
+            $table->float('salary')->after('emp_hire_date');
+        });
+    
+    }
+```
+y
+```php
+ public function down(): void
+    {
+        Schema::table('employees', function (Blueprint $table) {
+            $table->dropColumn('salary');
+        });
+    }
+```
+down:
 
+3. Ejecuta la migración para aplicar el cambio.
+Volvemos a utilizar:
+```php
+php artisan migrate
+```
+
+4. Comprobación
+![Captura DBeaver ](img/tema03/ComprobacionSegundoApartado.png)
+
+### 2.3 [Crear el modelo]
+
+1. Utilizo el comando de Artisan para generar un modelo llamado Employee
+
+```bash
+php artisan make:model Employee
+```
+
+2. Configurar sus propiedades:
+ añadimos dentro del model lo siguiente:
+ ```php
+ protected $table = 'employees';
+    protected $primaryKey = 'emp_id';
+    public $incrementing = false;
+    protected $keyType = 'int';
+    protected $fillable = [
+        'emp_id', 'emp_firstname', 
+        'emp_lastname', 'emp_birth_date',
+        'emp_hire_date',  'salary',
+    ];
+ ```
+### 3.3 [Verificar el funcionamiento del modelo]
+1. Crear una ruta temporal que sirva de prueba:
+ 
+Nos dirijimos a routes/web.php y añadimos lo siguiente:
+
+```php
+use App\Models\Employee;
+    Route::get('/crear-empleado', function () {
+        $employee = new Employee();
+        $employee->id = 67; 
+        $employee->emp_firstname = 'kiki';
+        $employee->emp_lastname = 'rockwell';
+        $employee->emp_birth_date = '2004-05-15';
+        $employee->emp_hire_date = '2026-12-11';
+        $employee->salary = 32000;
+        $employee->save();
+
+        return 'Empleado creado :D';
+    });
+```
+
+2. Acceder a la url y comprobar si funciona correctamente: 
+Pongo lo siguiente en el navegador
+```php
+http://localhost:8080/crear-empleado
+```
+y me da este resultado: 
+     ![Captura navegador hacia la url anterior](img/tema03/ComprobacionTercerApartado.png)
+
+3. Comprobación desde el DBeaver
+ ![Captura navegador hacia la url anterior](img/tema03/ComprobacionTercerApartado2.png)
 ...
 
 ---
