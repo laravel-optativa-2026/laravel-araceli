@@ -2,16 +2,20 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
+/*Route::get('/', function () {
     return view('welcome');
-});
+});*/
 
 Route::view('/home', 'landing.index')-> name('home');
 Route::view('/contact', 'landing.contact')->name('contact');
 Route::view('/about', 'landing.about')-> name('about');
 Route::view('/services', 'landing.services')->name('services');
 
+//4.1
+use App\Http\Controllers\UserController;
+Route::get('/', [UserController::class, 'index'])->name('user.index');
 
+//3
 /*use App\Models\Note;
 Route::get('/crear-nota', function () {
     $note = new Note();
@@ -21,7 +25,8 @@ Route::get('/crear-nota', function () {
     $note->save();
     return 'Nota creada';*/
 
-    use App\Models\Employee;
+   /* use App\Models\Employee;
+    
     Route::get('/crear-empleado', function () {
         $employee = new Employee();
         $employee->id = 67; 
@@ -33,4 +38,7 @@ Route::get('/crear-nota', function () {
         $employee->save();
 
         return 'Empleado creado :D';
-    });
+    });*/
+
+    Route::get('/create', [UserController::class, 'create'])->name('user.create');
+    Route::get('/filter', [UserController::class, 'filter'])->name('user.filter');
