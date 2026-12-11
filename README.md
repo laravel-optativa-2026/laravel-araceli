@@ -28,8 +28,8 @@ Este repositorio contiene la aplicación Laravel que estoy desarrollando siguien
 | Tema | Título | Estado |
 |:----:|--------|:------:|
 | 01 | [Instalación y primer proyecto](docs/tema01-instalacion.md) | ✅ |
-| 02 | [Título del tema 2](docs/tema02-nombre.md) | ⏳ |
-| 03 | [Título del tema 3](docs/tema03-nombre.md) | ⏳ |
+| 02 | [Blade](docs/tema02.md) | ✅ |
+| 03 | [migraciones](docs/tema03.md) | ✅ |
 
 > Estados: ⏳ pendiente · 🚧 en curso · ✅ terminado · 🔁 corregido tras revisión
 
