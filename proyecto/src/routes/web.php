@@ -13,7 +13,7 @@ Route::view('/services', 'landing.services')->name('services');
 
 //4.1
 use App\Http\Controllers\UserController;
-Route::get('/', [UserController::class, 'index'])->name('user.index');
+//Route::get('/', [UserController::class, 'index'])->name('user.index');
 
 //3
 /*use App\Models\Note;
@@ -42,3 +42,9 @@ Route::get('/crear-nota', function () {
 
     Route::get('/create', [UserController::class, 'create'])->name('user.create');
     Route::get('/filter', [UserController::class, 'filter'])->name('user.filter');
+
+    use App\Http\Controllers\StudentController;
+    Route::get('/students/by-id', [StudentController::class, 'byId'])->name('students.by-id');
+    Route::get('/students/by-lastname', [StudentController::class, 'byLastName'])->name('students.by-lastname');
+    Route::get('/students/filter-letter ', [StudentController::class, 'startsWith'])->name('students.filter-letter');
+    Route::get('/students/filter-lastnames', [StudentController::class, 'inLastNames'])->name('students.filter-lastnames');
