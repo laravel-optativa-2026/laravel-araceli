@@ -155,6 +155,27 @@ y me da este resultado:
 
 3. Comprobación desde el DBeaver
  ![Captura navegador hacia la url anterior](img/tema03/ComprobacionTercerApartado2.png)
+
+ ### 3.4 [Comprobación final]
+ 1. Comprobación el estado de las migraciones.
+ Para esto lo que vamos a utilizar es el siguiente comando 
+ ```php
+php artisan migrate:status
+ ```
+ que sirve para revisar nuestras migraciones. Como tengo migraciones creadas en la guía pegaré aquí el resultado de aquellas 2 que he creado para el ejercicio: 
+
+ ```bash
+2026_12_11_023316_create_employees_table ...................................[4] Ran  
+  2026_12_11_025142_add_salary_to_employees_table ...................................[5] Ran  
+ ```
+ 2. Comprobación de los campos en DBeaver
+  ![Captura DBeaver](img/tema03/ComprobacionCuartoApartado.png)
+
+3. Comprobar el Modelo
+Esta comprobación la hemos conseguido antes através de la ruta temporal web. Que nos ha retornado que nuestro empleaod estaba listo y después esto se ha visto reflejado en Dbeaver:
+   ![Captura navegador hacia la url anterior](img/tema03/ComprobacionTercerApartado.png)
+    ![Captura navegador hacia la url anterior](img/tema03/ComprobacionTercerApartado2.png)
+
 ...
 
 ---
@@ -167,6 +188,7 @@ y me da este resultado:
 | `php artisan migrate` | Ejecuta las migraciones por defecto |
 | `php artisan make:migration nombre` | Crea una migración nueva |
 | `php artisan migrate` | Ejecuta la migración |
+| `php artisan migrate:status` | Comprueba el estado de las migraciones |
 
 
 
