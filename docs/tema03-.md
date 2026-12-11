@@ -1,18 +1,17 @@
-# Tema XX: [Título del tema]
+# Tema 03: [Migraciones]
 
 | | |
 |---|---|
-| **Fecha de inicio** | dd/mm/aaaa |
-| **Fecha de fin** | dd/mm/aaaa |
-| **Tiempo dedicado** | X horas |
-| **Rama de Git** | `temaXX` |
+| **Fecha de inicio** | 11/12/2026 |
+| **Fecha de fin** | 11/12/2026  |
+| **Tiempo dedicado** | 3 horas |
+| **Rama de Git** | `tema03` |
 
 ---
 
 ## 1. 🎯 Objetivo del tema
 
-<!-- Explica con TUS palabras qué había que conseguir en este tema (2-4 líneas).
-     No copies el enunciado. -->
+Este tema trata la parte de Laravel que permite la inserción, manipulación y lectura de datos. En especial está enfocada aa prender a utilizar las migraciones junto a los models. 
 
 ---
 
@@ -228,14 +227,14 @@ comando o cambio que lo resolvió
 
 ## 5. ✅ Resultado final
 
-<!-- Captura(s) de la aplicación funcionando al terminar el tema. -->
-
-![Resultado final del tema](img/temaXX/99-resultado-final.png)
+Este tema no es tan visual como los anteriores por lo que no veo necesario mostrar más capturas de pantalla que las anteriores durante el proceso. Sin embargo puedo decir que alfinal del ejercicio lo que he conseguido es crear una nueva tabla para empleados, con sus diferentes campos incluyendo la inserción de un campo después de ya haber sido creada la tabla, esto gracias a las migraciones.
 
 ---
 
 ## 6. 💭 Conclusiones
 
-- **Qué he aprendido:** ...
-- **Qué me ha costado más:** ...
-- **Qué haría diferente / dudas pendientes:** ...
+- **Qué he aprendido:** He aprendido conceptos básicos de migraciones en laravel que incluyen: Migraciones, modelos y como trabajan entre ellas. 
+
+- **Qué me ha costado más:** Lo que más me ha costado y me cuesta es el tema relacionado con los modelos, en especial la definición de campos.
+
+- **Qué haría diferente / dudas pendientes:** Tendría que haberle dedicado más tiempo :c 
